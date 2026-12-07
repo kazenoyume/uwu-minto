@@ -3,7 +3,7 @@
 const {R,INF,r2,pol,grid,shift,omit,TL,avoid,badge,pill,rw,finalize,posAt,endPos}=UWU;
 const cry=(tl,t,pts)=>{tl.add({k:'tx',t,d:1.4,x:0,y:-21.6,s:'鳴叫！'});for(const p of pts){tl.add({k:'c',ghost:1,t,d:1.5,x:p[0],y:p[1],r:3});tl.add({k:'c',t:r2(t+1.5),d:1,x:p[0],y:p[1],r:3})}};
 const charge=n=>`以太充能 ${n}`;
-const N={slip:'螺旋氣流',song:'寒風之歌',whirl:'大旋風',down:'下行突風',feather:'飛翎雨',shriek:'寒風之嘯',friction:'摩擦',blast:'大氣爆發',eye:'颱風眼',wheel:'邪輪旋風',tornado:'邪輪龍捲',meso:'中高壓'};
+const N={slip:'螺旋氣流',song:'寒風之歌',whirl:'大龍捲風',down:'下行突風',feather:'飛翎雨',shriek:'寒風之嘯',friction:'烈風刃',blast:'大氣爆發',eye:'颱風眼',wheel:'邪輪旋風',tornado:'邪氣龍捲',meso:'中高壓'};
 const WAYMARKS_P1=[{k:'1',x:0,y:0,c:'#e04848',sq:1},{k:'A',x:0,y:-7,c:'#e04848'},{k:'B',x:7,y:0,c:'#e0b000'},{k:'C',x:0,y:7,c:'#3a8ee0'},{k:'D',x:-7,y:0,c:'#a05ce0'},{k:'2',x:0,y:-18.6,c:'#e0b000',sq:1},{k:'3',x:13.2,y:-13.2,c:'#3a8ee0',sq:1}];
 
 
@@ -53,12 +53,12 @@ function scPlumes(st){
   tl.each(omit(i,'ST','MT'),15.9,1.9).mv('ST',15.9,1.9,[9.6,1.4]).mv('MT',15.9,1.2,[0,-7]).mv('spiny',16,2.4,[7,.3]);
   return finalize({id:'plumes',title:'羽毛',init:{...st,boss:[0,0]},bossShow:[-1,15.5],tl,
     steps:[
-      {d:4.9,n:'羽毛出現',cap:'出現 4 隻絲羽（各連線一名 DPS）和 1 隻刺羽。\nST 先開刺羽拉到中央，MT 側閃螺旋氣流。',
-       who:[['ST','先打刺羽，拉到中央'],['MT','側閃螺旋氣流後馬上站回正面'],['*','在迦樓羅南側集合，打絲羽']]},
+      {d:4.9,n:'羽毛出現',cap:'出現 4 隻柔羽（各連線一名 DPS）和 1 隻刺羽。\nST 先開刺羽拉到中央，MT 側閃螺旋氣流。',
+       who:[['ST','先打刺羽，拉到中央'],['MT','側閃螺旋氣流後馬上站回正面'],['*','在迦樓羅南側集合，打柔羽']]},
       {d:3.9,n:N.down,cap:'MT 吃正面扇形（下行突風，無讀條），一個人吃。\nST 吃氣旋死刑 → 疊 1 層低氣壓。',
        who:[['MT','在迦樓羅正面一個人吃，開減傷'],['ST','開減傷吃氣旋'],['*','不要站在迦樓羅正面']]},
-      {d:6.6,n:'擊殺絲羽',cap:'絲羽放著不管會爆炸，讓全團睡眠。\n用 AOE 一起打掉。刺羽先留著（ST 還要再吃一次氣旋）。',
-       who:[['*','打掉絲羽（刺羽留著）']]},
+      {d:6.6,n:'擊殺柔羽',cap:'柔羽放著不管會爆炸，讓全團睡眠。\n用 AOE 一起打掉。刺羽先留著（ST 還要再吃一次氣旋）。',
+       who:[['*','打掉柔羽（刺羽留著）']]},
       {d:3.6,n:N.feather,cap:'迦樓羅消失 → 每個人腳下出小圓圈，落在「鳴叫」當下站的位置。\n在 1 集合，聽到鳴叫往 C 走。ST 吃第 2 次氣旋 → 低氣壓 2 層。',
        who:[['ST','把刺羽帶到東邊（B 點）'],['MT','留在迦樓羅北側，鳴叫時走到 A 點'],['*','聽到鳴叫往 C 走']]}],
     vary:['羽毛出現的位置（圖為其中一例）']});
@@ -95,13 +95,13 @@ function scCleanse(st){
        who:[['MT','在中央讓迦樓羅面北'],['ST','刺羽死後到迦樓羅南側（身上低氣壓 2 層）'],['*','打死刺羽後到迦樓羅南側']]},
       {d:4,n:'ST 解除',cap:'走進圓頂會解除低氣壓，同時造成全體傷害。\n解除 2 層傷害很高（約 7 成 HP），迦樓羅疊 1 層以太充能（4 層會覺醒）。\n等全員補滿，ST 再進圓頂。',
        who:[['ST','看全員補滿後進圓頂（之後待在裡面）'],['MT','繼續讓迦樓羅面北'],['*','在迦樓羅南側、圓頂外等']]},
-      {d:5.6,n:'摩擦（第 1 次）',cap:'隨機一人分攤（吃到會加 1 層低氣壓），全員一起吃：MT 在北，其他人貼在王的南側。\nST・H1・H2・D3・D4 在圓頂內吃，吃完馬上解除（1 層傷害小）。',
+      {d:5.6,n:'烈風刃（第 1 次）',cap:'隨機一人分攤（吃到會加 1 層低氣壓），全員一起吃：MT 在北，其他人貼在王的南側。\nST・H1・H2・D3・D4 在圓頂內吃，吃完馬上解除（1 層傷害小）。',
        who:[['MT','維持在迦樓羅北側面北，一起吃'],['ST,H1,H2,D3,D4','在王的南側、圓頂西緣內側吃'],['*','在王的南側吃（保留 1 層）']]},
-      {d:6,n:'摩擦（第 2 次）',cap:'第 2 次全員在圓頂外、王的南側一起吃。\nMT・D1・D2 變 2 層，其他人 1 層。傷害高，開減傷。',
+      {d:6,n:'烈風刃（第 2 次）',cap:'第 2 次全員在圓頂外、王的南側一起吃。\nMT・D1・D2 變 2 層，其他人 1 層。傷害高，開減傷。',
        who:[['MT','維持在迦樓羅北側面北，一起吃'],['D1,D2','留在王的南側吃，不要進圓頂'],['*','走出圓頂西側，在王的南側吃']]},
       {d:6.4,n:'D1 → D2 解除',cap:'身上 2 層的 D1、D2 依序一個一個進圓頂。\n每次進去都是高額全體傷害 → 補滿再換下一個。到這裡以太充能 3 層。\nMT 的 2 層保留，之後用中高壓解除。',
        who:[['D1','全員補滿後先進圓頂'],['D2','D1 之後、補滿再進'],['MT','讓迦樓羅面北（保留 2 層）'],['*','不要進圓頂（保留 1 層）']]}],
-    vary:['摩擦點名的對象（圖為第 1 次 D3、第 2 次 D1）']});
+    vary:['烈風刃點名的對象（圖為第 1 次 D3、第 2 次 D1）']});
 }
 
 function scFeatherBlast(){
@@ -157,7 +157,7 @@ function scSisters(o={}){
        who:[['MT',`把迦樓羅拉到${DIRN[P.g]}邊場邊（沒有分身的方向）`],['ST',`站到${DIRN[P.st]}邊（${WMK[P.st]}）分身前面`],['*','在中央集合']]},
       {d:3.3,n:N.song+'（分身）',cap:'兩隻分身朝被點名者放扇形（第一個人吃重傷），坦克在分身前面擋。\n同時外圈出現月環（颱風眼），迦樓羅腳下出圓圈（邪輪旋風）。\nMT 看到圓圈開始讀條，再跑到分身前。',
        who:[['MT',`看到圓圈讀條後，跑到${DIRN[P.mt]}邊（${WMK[P.mt]}）分身前`],['ST','在月環內側擋扇形，開減傷'],['*','待在中央不要動']]},
-      {d:5.8,n:'飛翎雨 → 大旋風',cap:'坦克剛才站的位置出大圓圈（大旋風），同時來飛翎雨。\n坦克以外的人往沒有坦克的方向走，坦克往中央離開腳下的圓圈。',
+      {d:5.8,n:'飛翎雨 → 大龍捲風',cap:'坦克剛才站的位置出大圓圈（大龍捲風），同時來飛翎雨。\n坦克以外的人往沒有坦克的方向走，坦克往中央離開腳下的圓圈。',
        who:[['MT,ST','先往內一步，再到中央'],['*',`鳴叫後往${DIRN[P.f]}走（沒有坦克的方向）`]]}],
     vary:[`分身出現的 2 個方向（目前：${DIRN[P.mt]}・${DIRN[P.st]}），點名的 2 人（目前：${th}・${td}）`,
           'MT 把迦樓羅拉到沒有分身、且和自己分身方向垂直的場邊',
@@ -191,8 +191,8 @@ function scMesohigh(st,bossAt,dir0){
   tl.each(shift(Q,[0,11]),16.6,1.9).mv('MT',16.6,1.9,W_POS.MT).mv('boss',16.9,1.8,M_SPOT).turn(16.9,0);
   return finalize({id:'mesohigh',title:N.meso,init:{...st,boss:bossAt},bossDir:dir0,tl,
     steps:[
-      {d:8,n:'絲羽出現',cap:'只出現 4 隻絲羽（這次沒有刺羽）。\n拉到 1 點用 AOE 打掉，MT 把迦樓羅拉到 1 和 B 之間。',
-       who:[['MT','在 B 點讓迦樓羅面東'],['*','在 1 點集合打絲羽']]},
+      {d:8,n:'柔羽出現',cap:'只出現 4 隻柔羽（這次沒有刺羽）。\n拉到 1 點用 AOE 打掉，MT 把迦樓羅拉到 1 和 B 之間。',
+       who:[['MT','在 B 點讓迦樓羅面東'],['*','在 1 點集合打柔羽']]},
       {d:3.6,n:'接線',cap:'分身出現在東西兩側場邊，隨機連線兩人。\n連線的人腳下會出小圓圈（中高壓），身上沒有低氣壓的人吃到會直接死亡。\n東邊的線 MT 接，西邊的線 D4 接。',
        who:[['MT','側閃螺旋氣流，接東邊的線'],['D4','到西邊（D 點外側）接線'],['*','把線交出去，在中央集合']]},
       {d:4,n:N.meso+'・'+N.down,cap:'中高壓要離開人群自己吃 → 解除低氣壓。\nMT 解除 2 層後以太充能到 4 層，迦樓羅覺醒。\n同時外圈有月環、MT 吃下行突風，扇形不要朝向中央。',
@@ -224,7 +224,7 @@ function scAwake(){
   return finalize({id:'awake',title:'覺醒後',init:{...W_POS,boss:M_SPOT},bossDir:0,tl,
     steps:[
       {d:3.7,n:N.wheel,cap:'迦樓羅周圍出圓圈（邪輪旋風），覺醒後緊接著還有月環。\n不要散開站在王周圍，在 1 和 C 之間等。',who:[['MT','往北走出圓圈'],['*','在 1 和 C 之間等']]},
-      {d:2.2,n:N.tornado,cap:'圓圈結束後立刻衝進迦樓羅腳下，在內側閃接著來的月環（邪輪龍捲）。\n之後的階段也會再出現。',who:[['MT','回到迦樓羅北側'],['*','馬上衝到迦樓羅腳下（王的西南）']]},
+      {d:2.2,n:N.tornado,cap:'圓圈結束後立刻衝進迦樓羅腳下，在內側閃接著來的月環（邪氣龍捲）。\n之後的階段也會再出現。',who:[['MT','回到迦樓羅北側'],['*','馬上衝到迦樓羅腳下（王的西南）']]},
       {d:3.1,n:N.down+'（分攤）',cap:'覺醒後的下行突風變成分攤。\n包含 MT，全員在迦樓羅背後一起吃。',who:[['MT','走到背後和大家一起分攤'],['*','在迦樓羅背後集合分攤']]}],vary:[]});
 }
 
@@ -244,8 +244,8 @@ function scBeyond(st){
   for(const k of ['ST','H1','H2','D3']) badge(tl,k,'低1',-1,4.3);
   tl.each(grid([0,.6]),5,1.8);
   return finalize({id:'beyond',title:'擊殺後',init:{...st},noBoss:1,tl,
-    steps:[{d:4.6,n:'撿超越極限',cap:'在覺醒狀態下打倒迦樓羅，倒下的位置會發光。\nH2 到發光處撿起超越極限。\nH1・H2・ST・D3 保留 1 層低氣壓（之後中高壓要用）。',
-            who:[['H2','到發光處撿超越極限'],['ST,H1,D3','保留 1 層低氣壓等待'],['*','原地等']]},
+    steps:[{d:4.6,n:'撿突破極限',cap:'在覺醒狀態下打倒迦樓羅，倒下的位置會發光。\nH2 到發光處撿起突破極限。\nH1・H2・ST・D3 保留 1 層低氣壓（之後中高壓要用）。',
+            who:[['H2','到發光處撿突破極限'],['ST,H1,D3','保留 1 層低氣壓等待'],['*','原地等']]},
            {d:3,n:'回中央',cap:'全員到中央集合。\n轉動視角找外圈出現的伊弗利特。',who:[['*','到中央集合']]}],vary:[]});
 }
 
@@ -270,7 +270,7 @@ const ROWS=[
  {id:'slipstream',t:8.8,n:N.slip,sc:'opening',st:0},
  {id:'mistral-song',t:11.4,n:N.song,tag:'tank',sc:'opening',st:1},
  {id:'great-whirlwind',t:17.5,n:N.whirl+'（0:18・0:24・0:30）',sc:'opening',st:2},
- {id:'plumes',t:19.9,n:'羽毛出現（刺羽 1・絲羽 4）',sc:'plumes',st:0},
+ {id:'plumes',t:19.9,n:'羽毛出現（刺羽 1・柔羽 4）',sc:'plumes',st:0},
  {id:'slipstream-2',t:24.2,n:N.slip,sc:'plumes',st:0},
  {id:'downburst',t:27.6,n:N.down,tag:'tank',sc:'plumes',st:1},
  {id:'feather-rain',t:37.5,n:N.feather,sc:'plumes',st:3},
@@ -285,7 +285,7 @@ const ROWS=[
  {id:'wicked-wheel',t:100.2,n:N.wheel,sc:'sisters',st:2},
  {id:'feather-rain-4',t:104.2,n:N.feather,sc:'sisters',st:3},
  {id:'great-whirlwind-2',t:105.8,n:N.whirl,sc:'sisters',st:3},
- {id:'satin-plumes',t:111.5,n:'絲羽出現',sc:'mesohigh',st:0},
+ {id:'satin-plumes',t:111.5,n:'柔羽出現',sc:'mesohigh',st:0},
  {id:'slipstream-3',t:121.8,n:N.slip,sc:'mesohigh',st:1},
  {id:'eye-of-the-storm-2',t:123,n:N.eye,sc:'mesohigh',st:2},
  {id:'mesohigh',t:125,n:N.meso,sc:'mesohigh',st:2},
@@ -297,7 +297,7 @@ const ROWS=[
  {id:'downburst-3',t:155.4,n:N.down+'（分攤）',tag:'stack',sc:'awake',st:2},
  {id:'slipstream-5',t:163.4,n:N.slip,sc:'slip',st:0,note:'正面扇形 → MT 側閃'},
  {id:'enrage',t:181.5,n:N.blast+'（狂暴）',tag:'enrage',sc:'enrage',st:0,note:'時間到還沒打倒就全滅'},
- {id:'beyond-limits',t:null,after:1,n:'超越極限（H2 撿）',sc:'beyond',st:0,note:'H2 到發光處撿 → 全員回中央'},
+ {id:'beyond-limits',t:null,after:1,n:'突破極限（H2 撿）',sc:'beyond',st:0,note:'H2 到發光處撿 → 全員回中央'},
 ];
 
 UWU.register({order:1,key:'garuda',label:'P1 迦樓羅',build,rows:ROWS,defaultRow:'slipstream'});

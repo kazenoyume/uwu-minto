@@ -2,7 +2,7 @@
 (function(){
 const {R,INF,r2,pol,grid,omit,TL,badge,rw,finalize,posAt,endPos}=UWU;
 
-const N={cyclone:'深紅旋風',plume:'光輝炎柱',hellfire:'地獄之火炎',vulcan:'火神爆裂',incin:'烈焰焚燒',fetters:'火獄之鎖',nails:'火獄之楔',howl:'灼熱咆哮',eruption:'地火噴發',crush:'火焰粉碎'};
+const N={cyclone:'深紅旋風',plume:'光輝炎柱',hellfire:'地獄之火炎',vulcan:'火神爆裂',incin:'烈焰焚燒',fetters:'火獄之鎖',nails:'火獄之楔',howl:'灼熱咆哮',eruption:'地火噴發',crush:'烈焰碎擊'};
 const SEAR='灼';
 const OTHER={H1:'H2',H2:'H1'};
 const DIRN={0:'北',90:'東',180:'南',270:'西'};
@@ -181,9 +181,9 @@ function scAfter(o={}){
        who:[[i,'留在南邊場邊'],['D3,D4','放完最後一圈回到伊弗利特旁邊'],['*','在伊弗利特旁邊（十字外）等']]},
       {d:9,n:'第 2 個灼熱',cap:'十字過後，灼熱的治療順時針移到西邊。\n另一名治療也中灼熱 → 到東邊場邊。（方向以伊弗利特為北）',
        who:[[i,'順時針移到西邊場邊'],[s,'中灼熱後到東邊場邊'],['*','在伊弗利特旁邊等']]},
-      {d:11,n:N.crush,cap:'一名 DPS 被點分攤（火焰粉碎），少於 6 人吃會留下很痛的持續傷害。\n→ 坦克和 DPS 共 6 人在伊弗利特正面一起吃。\n第 1 個灼熱結束後，那名治療也回來會合。',
+      {d:11,n:N.crush,cap:'一名 DPS 被點分攤（烈焰碎擊），少於 6 人吃會留下很痛的持續傷害。\n→ 坦克和 DPS 共 6 人在伊弗利特正面一起吃。\n第 1 個灼熱結束後，那名治療也回來會合。',
        who:[[i,'灼熱結束後回到大家身邊'],[s,'到南邊場邊（大家的對面）'],['*','在伊弗利特正面（場邊側）一起分攤']]}],
-    vary:['王要拉到哪個斜角場邊，由楔的角度決定（角度沿用「火獄之楔」的設定）',`先中灼熱的治療（目前：${i}）、火焰粉碎的 DPS（目前：${l}）`],
+    vary:['王要拉到哪個斜角場邊，由楔的角度決定（角度沿用「火獄之楔」的設定）',`先中灼熱的治療（目前：${i}）、烈焰碎擊的 DPS（目前：${l}）`],
     opts:[{id:'sear',label:'先中灼熱',val:i,options:[['H1','H1'],['H2','H2']]},
           {id:'crush',label:'分攤 DPS',val:l,options:['D1','D2','D3','D4'].map(x=>[x,x])}]});
 }
@@ -263,9 +263,9 @@ function scEnding(o={}){
        who:[['MT','拉到場邊吃（無敵）'],['ST','MT 沒有無敵就換坦吃'],['*','到伊弗利特背後（南）']]},
       {d:11.4,n:N.eruption,cap:'最遠的 2 人（D3・D4）連續 4 次地火噴發。\n從南邊場邊往左右分開放，其他人在中央等。',
        who:[['D3','從南邊順時針（往西）放'],['D4','從南邊逆時針（往東）放'],['MT','在場邊繼續拉著王'],['*','在中央等']]},
-      {d:4.6,n:N.crush,cap:'一名 DPS 被點分攤（火焰粉碎），MT 以外 7 人在 A 點一起吃。\n之後就是時間到狂暴，要在這之前打倒伊弗利特。',
+      {d:4.6,n:N.crush,cap:'一名 DPS 被點分攤（烈焰碎擊），MT 以外 7 人在 A 點一起吃。\n之後就是時間到狂暴，要在這之前打倒伊弗利特。',
        who:[['MT','在場邊拉著王（不進分攤）'],['*','到 A 點一起分攤']]}],
-    vary:[`火焰粉碎的 DPS（目前：${s}）`],
+    vary:[`烈焰碎擊的 DPS（目前：${s}）`],
     opts:[{id:'crush2',label:'分攤 DPS',val:s,options:['D1','D2','D3','D4'].map(x=>[x,x])}]});
 }
 
@@ -276,7 +276,7 @@ function scBeyond(endSc){
   tl.each(Object.fromEntries(Object.entries(ang).map(([k,a])=>[k,pol(a,18.4)])),.3,3.4);
   tl.actor(ifritActor('ifritDead',ifr[0],ifr[1],{show:[-1,.2]}));
   tl.actor({id:'titan',kind:'boss',x:0,y:0,r:2.8,col:'var(--titan)',n:'泰坦',show:[3,INF]});
-  tl.actor({id:'orb',kind:'orb',x:0,y:-12,r:1.3,n:'超越極限',show:[.6,6.6]});
+  tl.actor({id:'orb',kind:'orb',x:0,y:-12,r:1.3,n:'突破極限',show:[.6,6.6]});
   rw(tl,3,1.6); tl.add({k:'tx',t:3,d:2.2,x:0,y:9,s:'距離衰減',size:1.15});
   tl.add({k:'ring',t:3,d:1.4,x:0,y:0,r0:2,r1:20,col:'earth'});
   tl.mv('D4',5.6,1,[0,-12]); badge(tl,'D4','LB',6.6,INF,'accent');
@@ -284,8 +284,8 @@ function scBeyond(endSc){
     steps:[
       {d:5.4,n:'到場邊',cap:'伊弗利特倒下後，泰坦會砸到場地中央。\n離中央越遠傷害越小（距離衰減）→ 全員到 MT 那側的場邊最外緣。',
        who:[['*','到 MT 那側的場邊最外緣']]},
-      {d:3.2,n:'撿超越極限',cap:'D4（法系）到伊弗利特倒下的位置撿超越極限。\n等距離衰減的傷害結束後再去撿。',
-       who:[['D4','距離衰減後去撿超越極限'],['*','在場邊等']]}],vary:[]});
+      {d:3.2,n:'撿突破極限',cap:'D4（法系）到伊弗利特倒下的位置撿突破極限。\n等距離衰減的傷害結束後再去撿。',
+       who:[['D4','距離衰減後去撿突破極限'],['*','在場邊等']]}],vary:[]});
 }
 
 /* ---------- build ---------- */
@@ -328,7 +328,7 @@ const ROWS=[
  {id:'ifrit-incinerate-2',t:139.9,n:N.incin+'（3 連）',tag:'tank',sc:'ifrit-ending',st:0},
  {id:'ifrit-eruption-3',t:153.3,n:N.eruption+'（4 連）',sc:'ifrit-ending',st:1},
  {id:'ifrit-flaming-crush-2',t:162.3,n:N.crush,tag:'enrage',sc:'ifrit-ending',st:2},
- {id:'ifrit-beyond-limits',t:null,after:1,n:'到場邊・超越極限（D4 撿）',sc:'ifrit-n-beyond',st:0,note:'泰坦砸中央 → 到 MT 那側場邊；距離衰減後 D4 撿超越極限'},
+ {id:'ifrit-beyond-limits',t:null,after:1,n:'到場邊・突破極限（D4 撿）',sc:'ifrit-n-beyond',st:0,note:'泰坦砸中央 → 到 MT 那側場邊；距離衰減後 D4 撿突破極限'},
 ];
 
 UWU.register({order:2,key:'ifrit',label:'P2 伊弗利特',build,rows:ROWS,defaultRow:'ifrit-crimson-cyclone'});

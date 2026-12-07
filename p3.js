@@ -13,7 +13,7 @@ UWU.fxRender.shrink=(f,ctx)=>{
   }
   return {layer:'ground',svg:`<path d="${ann}" fill-rule="evenodd" fill="var(--bg)" fill-opacity=".88" stroke="var(--floor-edge)" stroke-width=".22"/>`};
 };
-/* outline：跟著目標的實線圓（大激震的紅圈） */
+/* outline：跟著目標的實線圓（大怒震的紅圈） */
 UWU.fxRender.outline=(f,ctx)=>{
   const o=f.on?ctx.P(f.on):(f.on===undefined&&f.x==null?ctx.bp:[f.x,f.y]); if(!o) return null;
   if(f.on==='boss'&&!ctx.bp) return null;
@@ -30,14 +30,14 @@ const N=(a,b)=>(angTo(a,b)%360+360)%360;
 const mapT=(m,T)=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,T.pt(v)]));
 const cen=m=>{const v=Object.values(m);return[r2(v.reduce((a,p)=>a+p[0],0)/v.length),r2(v.reduce((a,p)=>a+p[1],0)/v.length)]};
 const txt=(tl,t,d,at,s,size=1.1)=>tl.add({k:'tx',t:r2(t),d:r2(d),x:at[0],y:at[1],s,size});
-/* 山崩：5 條長條（覺醒後 2.2 秒再 5 條，錯開角度） */
+/* 地裂：5 條長條（覺醒後 2.2 秒再 5 條，錯開角度） */
 const band=(tl,t,d,o,a)=>{const c=off(o,a,21);tl.add({k:'box',t:r2(t),d:r2(d),x:c[0],y:c[1],w:6,h:44,rot:norm(a)})};
 const slide=(tl,t,o,dir,woken=false)=>{for(const i of [0,45,-45,135,-135]) band(tl,t,2.2,o,dir+i);if(woken) for(const i of [22.5,-22.5,90,-90,180]) band(tl,t+2.2,2,o,dir+i)};
 /* 大地之重：腳下圓圈 r6 */
 const weight=(tl,t,pts,o={})=>{for(const p of pts) tl.add({k:'c',t:r2(t),d:3,x:p[0],y:p[1],r:6,...o})};
 const ko=(tl,on,t0,t1)=>badge(tl,on,'倒地',t0,t1,'muted');
 const quakes=(tl,t,n)=>{for(let i=0;i<n;i++) tl.add({k:'rw',t:r2(t+1.1*i-.3),d:.3})};
-/* 死刑：兩次扇形（碎岩 120 度、碎山 90 度且更遠） */
+/* 死刑：兩次扇形（碎岩 120 度、山崩 90 度且更遠） */
 const buster=(tl,o,t1,t2,on)=>{
   tl.add({k:'mk',icon:'buster',s:'死刑・減傷全開',t:r2(t1-2),d:r2(t2-t1+2),on});
   tl.add({k:'v',t:r2(t1-1.2),d:1.2,x:o[0],y:o[1],to:on,arc:120,r:10.55});
@@ -91,7 +91,7 @@ function scEntry(){
   tl.cast(2.2,3,'大地粉碎').add({k:'c',t:2.2,d:3,x:0,y:0,r:18});
   txt(tl,2.2,3,[0,-9.5],'距離衰減',1.15);
   const lb=B180.pt([0,-12]);
-  tl.actor({id:'orb',kind:'orb',x:lb[0],y:lb[1],r:1.3,n:'超越極限',show:[-1,6.6]});
+  tl.actor({id:'orb',kind:'orb',x:lb[0],y:lb[1],r:1.3,n:'突破極限',show:[-1,6.6]});
   tl.mv('D4',5.6,1,lb); badge(tl,'D4','LB',6.6,INF,'accent');
   tl.cast(7.5,3,'大地之怒'); rw(tl,8.5,2);
   tl.walk('MT',5.6,4.4,[[-6,1],[-4.5,-5],XP.MT]);
@@ -101,8 +101,8 @@ function scEntry(){
     steps:[
       {d:5.6,n:'退到場邊',cap:'打倒伊弗利特後，泰坦會砸進場地中央（大地粉碎）。\n離中央越遠傷害越低 → 全員退到 MT 那一側的場邊最外圈。',
        who:[['*','退到 MT 那一側的場邊最外圈']]},
-      {d:6.4,n:'大地之怒',cap:'D4 在距離衰減後撿起超越極限。\n全體攻擊（大地之怒）→ 開減傷。仇恨會重置，坦克確認自己的盾姿。\nMT 在中央讓泰坦面向 C，其他人到 A 側。',
-       who:[['D4','距離衰減後去撿超越極限'],['MT','繞到泰坦的 C 側，讓王面向 C'],['*','到泰坦背後（A 側）']]}],vary:[]}));
+      {d:6.4,n:'大地之怒',cap:'D4 在距離衰減後撿起突破極限。\n全體攻擊（大地之怒）→ 開減傷。仇恨會重置，坦克確認自己的盾姿。\nMT 在中央讓泰坦面向 C，其他人到 A 側。',
+       who:[['D4','距離衰減後去撿突破極限'],['MT','繞到泰坦的 C 側，讓王面向 C'],['*','到泰坦背後（A 側）']]}],vary:[]}));
 }
 
 function scBuster(){
@@ -111,7 +111,7 @@ function scBuster(){
     steps:[
       {d:5.2,n:'碎岩',cap:'對 MT 連續兩次正面扇形（坦克死刑），兩次都很痛 → 減傷全開。\n死刑順序：第 1 輪 MT、第 2 輪 ST、第 3 輪 MT。\n其他人在泰坦背後（A 側）。',
        who:[['MT','減傷全開吃兩次'],['*','在泰坦背後（A 側）等']]},
-      {d:3.6,n:'碎山',cap:'第 2 下打得更遠（前方 90 度扇形）。\n接著每個人腳下會出圓圈（大地之重）。',
+      {d:3.6,n:'山崩',cap:'第 2 下打得更遠（前方 90 度扇形）。\n接著每個人腳下會出圓圈（大地之重）。',
        who:[['MT','減傷全開吃'],['*','在泰坦背後（A 側）等']]}],vary:[]}));
 }
 
@@ -173,14 +173,14 @@ function scGaols(o){
     tl.add({k:'c',t:1.8,d:3,x:g[0],y:g[1],r:4.3});
     tl.actor({id:'rock'+k,kind:'rock',col:'earth',r:1.6,x:g[0],y:g[1],show:[4.8,10.4]});
     tl.add({k:'c',t:6.8,d:3.5,x:g[0],y:g[1],r:6.3})});
-  tl.cast(3.8,4,'大激震');
+  tl.cast(3.8,4,'大怒震');
   const d0=a.pt(rt('H1')),d1=a.pt(vt('H1'));
   tl.add({k:'arrow',t:4.6,d:3.2,x:d0[0],y:d0[1],x2:d1[0],y2:d1[1]});
   txt(tl,4.6,3.2,a.pt([-9,-6.5]),`往${h}側缺口飛`);
   tl.each(Object.fromEntries(['MT','H1','H2','D4'].map(k=>[k,a.pt(vt(k))])),7.8,.5);
   for(const k of LIVE3) tl.add({k:'mk',icon:'target',s:'石牢',t:9.9,d:5,on:k});
   tl.each(mapT(UT,a),10.4,1.7);
-  tl.cast(12.2,2.2,'山崩'); slide(tl,12.2,i,a.dir(PT));
+  tl.cast(12.2,2.2,'地裂'); slide(tl,12.2,i,a.dir(PT));
   for(const k of ['H1','H2']) tl.mv(k,12.3,2,a.pt(V[k]));
   tl.mv('D4',12.3,2,a.pt(ME)).mv('D4',14.45,.4,a.pt(V.D4)).mv('MT',12.3,2,a.pt(KT));
   const m=a.pt(ROCK6);
@@ -195,7 +195,7 @@ function scGaols(o){
   for(const [l,k] of Object.entries(RAISE)){
     tl.mv(l,15.1,.3,a.pt(rt(k))).mv(l,15.5,2.7,a.pt(off(Bp,UTD[l][0],UTD[l][1]))); ko(tl,l,-1,15.4)}
   txt(tl,15.1,1.6,a.pt([5.5,-9]),'復活');
-  tl.cast(16.6,2.2,'山崩'); slide(tl,16.6,i,a.dir(VE));
+  tl.cast(16.6,2.2,'地裂'); slide(tl,16.6,i,a.dir(VE));
   tl.mv('MT',16.8,1.8,a.pt(SE));
   tl.mv('H2',18.95,1.35,a.pt(F.H2)).mv('H1',19.6,1.4,a.pt(F.H1)).mv('D4',20.25,1.35,a.pt(F.D4));
   tl.mv('MT',21,3,a.pt(QT)).mv('H1',21,1.4,a.pt(FT.H1)).walk('H2',20.3,1.6,[a.pt(AE),a.pt(FT.H2)]);
@@ -209,13 +209,13 @@ function scGaols(o){
     steps:[
       {d:4.9,n:'到泰坦前方',cap:'距離衰減後馬上到泰坦前方。\n剛才逃跑的位置會落下岩石（其中一顆缺著）。\n活著的 3 人先讀復活（H1→ST、H2→D1、D4→D2）。',
        who:[['H1','在泰坦前方復活 ST'],['H2','在泰坦前方復活 D1'],['D4','在泰坦前方復活 D2'],['ST,D1,D2,D3','先倒地等著'],['*','到泰坦前方']]},
-      {d:3.7,n:'大激震',cap:'大型擊退（大激震），沉穩詠唱、親疏自行都擋不住。\n站在泰坦紅圈內側、岩石缺口那一側 → 被擊退飛進缺口。',
+      {d:3.7,n:'大怒震',cap:'大型擊退（大怒震），沉穩詠唱、親疏自行都擋不住。\n站在泰坦紅圈內側、岩石缺口那一側 → 被擊退飛進缺口。',
        who:[['ST,D1,D2,D3','先倒地等著'],['*','站在紅圈內側、岩石缺口那一側']]},
-      {d:6.35,n:'石牢 3 人',cap:'MT 以外的 3 人（H1・H2・D4）被點石牢。\n到前方場邊誘導第 1 次山崩。\nD4 站離泰坦最近的標點、H1 站 1、H2 站離泰坦最遠的標點旁（岩石那側）。',
-       who:[['D4','長條過後到離泰坦最近的標點'],['H1','到 1 點（中央）'],['H2','到離泰坦最遠的標點旁（岩石那側）'],['MT','誘導山崩後在場邊閃開'],['*','先倒地等著']]},
-      {d:5.95,n:'石牢連鎖爆炸',cap:'第 1 次山崩後，ST・D1・D2 接受復活。\n落下的岩石爆炸，依序引爆 3 個石牢。\n汙泥會延伸到泰坦腳下，泰坦踩到就覺醒。\nMT 閃第 2 次山崩時不要往中央靠。',
+      {d:6.35,n:'石牢 3 人',cap:'MT 以外的 3 人（H1・H2・D4）被點石牢。\n到前方場邊誘導第 1 次地裂。\nD4 站離泰坦最近的標點、H1 站 1、H2 站離泰坦最遠的標點旁（岩石那側）。',
+       who:[['D4','長條過後到離泰坦最近的標點'],['H1','到 1 點（中央）'],['H2','到離泰坦最遠的標點旁（岩石那側）'],['MT','誘導地裂後在場邊閃開'],['*','先倒地等著']]},
+      {d:5.95,n:'石牢連鎖爆炸',cap:'第 1 次地裂後，ST・D1・D2 接受復活。\n落下的岩石爆炸，依序引爆 3 個石牢。\n汙泥會延伸到泰坦腳下，泰坦踩到就覺醒。\nMT 閃第 2 次地裂時不要往中央靠。',
        who:[['ST,D1,D2',`接受復活，趁無敵時間到泰坦的${h}側`],['MT','閃第 2 次時不要往中央靠'],['H1,H2,D4','石牢破了就離開汙泥'],['*','先倒地等著']]},
-      {d:9.1,n:'激震',cap:'全體攻擊 8 次（激震）→ 開減傷、補血。\n不要踩汙泥。D4 在泰坦旁復活 D3（硬讀也可以）。',
+      {d:9.1,n:'怒震',cap:'全體攻擊 8 次（怒震）→ 開減傷、補血。\n不要踩汙泥。D4 在泰坦旁復活 D3（硬讀也可以）。',
        who:[['D4','在泰坦旁復活 D3'],['D3','接受復活，到泰坦旁'],['*',`在汙泥外、泰坦的${h}側集合`]]}],
     vary:[`岩石缺口在哪一側（左或右，目前為${h}）`,`泰坦跳的方向（目前為${WMK[r]} 側，跟「大地粉碎」那段的設定一致）`],
     opts:[{id:'jump',label:'泰坦跳向',val:o.jump,options:JUMP_OPTS},{id:'gap',label:'岩石缺口',val:o.gap,options:[['l','左'],['r','右']]}]});
@@ -235,18 +235,18 @@ function scWoken(o){
   txt(tl,7,2.6,a.pt([-4.5,-6]),'覺醒',1.3);
   const T1=clump(off(Bp,160,16.5)), T2=clump(off(Bp,182.5,16.5));
   tl.each(mapT(T1,a),6.3,2.6);
-  tl.cast(9,2.2,'山崩'); slide(tl,9,i,a.dir(160),true);
+  tl.cast(9,2.2,'地裂'); slide(tl,9,i,a.dir(160),true);
   txt(tl,11.2,2,a.pt([-7,-3]),'第 2 次沒有預兆',1.05);
   tl.each(mapT(T2,a),9.1,1.9).each(mapT(T1,a),11.3,1.8);
   tl.mv('boss',13.6,3.2,[0,0]).turn(16.9,0,.3);
   tl.mv('MT',13.5,3.4,Q).each(Z,13.5,3.5);
   arena(tl,16);
   const je={MT:QT,D3:VT,...F,...FT,...Object.fromEntries(Object.entries(UTD).map(([k,v])=>[k,off(Bp,v[0],v[1])]))};
-  return mk({id:'titan-woken',title:'大地之重 → 覺醒山崩',init:{...mapT(je,a),boss:i},bossDir:a.dir(180),tl,
+  return mk({id:'titan-woken',title:'大地之重 → 覺醒地裂',init:{...mapT(je,a),boss:i},bossDir:a.dir(180),tl,
     steps:[
       {d:6.3,n:`在泰坦${h.slice(0,1)}側吃大地之重`,cap:`全員到泰坦的${h}集合，腳下圓圈（大地之重）連續 2 次。\n第 1 次後從泰坦腳下穿過去，到${dd}。`,
        who:[['*',`${clk(h)} → 穿過泰坦 → ${clk(dd)}`]]},
-      {d:7.1,n:'覺醒山崩',cap:'有讓泰坦踩到汙泥的話，這時會覺醒。\n山崩連續 2 次（第 2 次沒有預兆）。\n第 1 次站在長條之間，第 2 次前跑進第 1 次打過的位置。',
+      {d:7.1,n:'覺醒地裂',cap:'有讓泰坦踩到汙泥的話，這時會覺醒。\n地裂連續 2 次（第 2 次沒有預兆）。\n第 1 次站在長條之間，第 2 次前跑進第 1 次打過的位置。',
        who:[['*','長條之間 → 跑進第 1 次打過的位置']]},
       {d:3.9,n:'把泰坦拉回中央',cap:'MT 把泰坦拉回中央（面北），下次大地粉碎就會從中央跳。\n其他人到泰坦南側。',
        who:[['MT','把泰坦拉回中央（面北）'],['*','到泰坦南側']]}],
@@ -278,7 +278,7 @@ function scJail2(o){
   for(const k of LG) if(k!==ga) tl.mv(k,8.2,3.6,[0,0]);
   tl.actor({id:'gaol',kind:'rock',col:'earth',r:2.3,x:0,y:0,show:[12.5,19.3],n:'石牢',inside:1});
   tl.mv('MT',7.8,2.6,T.pt([0,-10.2])).mv('MT',10.6,2,T.pt(JT)).mv('boss',10.6,2,d);
-  tl.cast(19.6,2.2,'山崩').add({k:'mk',icon:'target',t:19.6,d:2.2,on:KSL});
+  tl.cast(19.6,2.2,'地裂').add({k:'mk',icon:'target',t:19.6,d:2.2,on:KSL});
   slide(tl,19.6,d,T.dir(180),true);
   txt(tl,21.8,2,T.pt([8,-2]),'第 2 次沒有預兆',1.05);
   for(const [key,grp] of [['mt',BT],['gaol',LG]]) for(const k of grp){
@@ -296,9 +296,9 @@ function scJail2(o){
        who:[['*',`到${away}邊場邊最外圈`]]},
       {d:13.8,n:'石牢（治療 1 人）',cap:'一名治療被點石牢 → 到中央。\n全員一起打破（打不破就全滅）。\nMT 把泰坦往中央拉。',
        who:[[ga,'被點名就到中央'],['MT','把泰坦往中央拉（面向石牢）'],['ST,D1,D2','跟 MT 重疊，打泰坦和石牢'],[`${gb},D3,D4`,`站在石牢（${ga}）上把它打破`]]},
-      {d:7.2,n:'山崩 2 連發',cap:'泰坦已覺醒，所以連續 2 次（第 2 次沒有預兆）。\n第 2 次之前跑進第 1 次打過的位置。',
-       who:[[KSL,'山崩目標：長條之間 → 第 1 次的位置 → 1 點'],[LG.filter(k=>k!==KSL).join(','),'長條之間 → 第 1 次的位置 → 1 點'],['*','石牢破後：長條之間 → 第 1 次的位置']]},
-      {d:6.4,n:'激震',cap:'全體攻擊 6 次（激震）→ 確實減傷。\n期間 MT 把泰坦拉到場邊，準備下一輪死刑。\n近戰靠近泰坦，後排在 1 點附近吃。',
+      {d:7.2,n:'地裂 2 連發',cap:'泰坦已覺醒，所以連續 2 次（第 2 次沒有預兆）。\n第 2 次之前跑進第 1 次打過的位置。',
+       who:[[KSL,'地裂目標：長條之間 → 第 1 次的位置 → 1 點'],[LG.filter(k=>k!==KSL).join(','),'長條之間 → 第 1 次的位置 → 1 點'],['*','石牢破後：長條之間 → 第 1 次的位置']]},
+      {d:6.4,n:'怒震',cap:'全體攻擊 6 次（怒震）→ 確實減傷。\n期間 MT 把泰坦拉到場邊，準備下一輪死刑。\n近戰靠近泰坦，後排在 1 點附近吃。',
        who:[['MT','把泰坦拉到場邊（下一輪死刑）'],[RT3.join(','),'靠近泰坦，減傷吃全體攻擊'],[LG.join(','),'在 1 點附近減傷吃全體攻擊']]}],
     vary:[`泰坦跳的方向（目前為${DIRN[r]}）`,`被點石牢的治療（目前為 ${ga}）`],
     opts:[{id:'jump2',label:'泰坦跳向',val:o.jump2,options:[['n','北'],['e','東'],['s','南'],['w','西']]},{id:'healer',label:'石牢治療',val:ga,options:[['H1','H1'],['H2','H2']]}]});
@@ -328,7 +328,7 @@ function scBuster2(o){
   weight(tl,13.8,[T.pt(A3[1]),T.pt(R3[1])]);
   tl.each(mapT(clump(A3[2],E7),T),14,2.7).mv('MT',14,2.7,T.pt(R3[2])).mv('boss',14,2.4,T.pt(IT));
   weight(tl,16.9,[T.pt(A3[2]),T.pt(R3[2])]);
-  tl.cast(16.9,2.2,'山崩'); slide(tl,16.9,T.pt(IT),T.dir(N(IT,R3[2])),true);
+  tl.cast(16.9,2.2,'地裂'); slide(tl,16.9,T.pt(IT),T.dir(N(IT,R3[2])),true);
   txt(tl,19.1,2,T.pt(r%180?[.4,2.6]:[1.5,5.2]),'第 2 次沒有預兆',1.05);
   const c2=clump(A3[2],E7), via=pol(135,9.6);
   for(const k of E7){const fo=[(c2[k][0]-A3[2][0])/2,(c2[k][1]-A3[2][1])/2];
@@ -347,8 +347,8 @@ function scBuster2(o){
        who:[['MT','挑回仇恨，到大家那邊'],['*','到 ST 所在的場邊集合']]},
       {d:6.1,n:'大地之重 3 連',cap:'全員一起放掉第 1 次大地之重後，沿場邊移動。\nMT 以外順時針、MT 逆時針（MT 離開能讓安全區變大）。',
        who:[['MT','沿場邊逆時針'],['*','沿場邊順時針']]},
-      {d:7.7,n:'覺醒山崩',cap:'第 3 次大地之重同時來山崩 2 連發，由 MT 誘導（第 3 輪死刑也是 MT）。\n放完第 3 次後沿場邊順時針，跑進第 1 次山崩打過的位置。',
-       who:[['MT','誘導山崩：長條之間 → 第 1 次的位置'],['*','順時針：長條之間 → 第 1 次的位置']]}],
+      {d:7.7,n:'覺醒地裂',cap:'第 3 次大地之重同時來地裂 2 連發，由 MT 誘導（第 3 輪死刑也是 MT）。\n放完第 3 次後沿場邊順時針，跑進第 1 次地裂打過的位置。',
+       who:[['MT','誘導地裂：長條之間 → 第 1 次的位置'],['*','順時針：長條之間 → 第 1 次的位置']]}],
     vary:[`方向沿用「大地粉碎 → 石牢」的設定（目前為泰坦跳向${DIRN[r]}）`,'爆破岩石落下的順序為其中一例']});
 }
 
@@ -371,7 +371,7 @@ function scLast(o){
        who:[['MT','減傷全開吃兩次'],['*','靠近泰坦背後']]},
       {d:11,n:'大地之重 3 次',cap:'大地之重依「中央 → 場邊 → 中央」的順序放。\n放完第 3 次回到場邊。MT 在泰坦旁的場邊左右閃。',
        who:[['MT','在場邊左右閃'],['*','中央 → 場邊 → 中央 → 場邊']]},
-      {d:9.4,n:'激震',cap:'全體攻擊 8 次（激震）→ 減傷、補血。\n之後只剩普攻直到狂暴（3:02）。\n（打倒的話由 D1 撿超越極限）',
+      {d:9.4,n:'怒震',cap:'全體攻擊 8 次（怒震）→ 減傷、補血。\n之後只剩普攻直到狂暴（3:02）。\n（打倒的話由 D1 撿突破極限）',
        who:[['*','減傷吃全體攻擊']]}],vary:[]});
 }
 
@@ -383,14 +383,14 @@ function scEnrage(J){
 }
 function scBeyond(J){
   const tl=new TL(), t=J.titan;
-  tl.actor({id:'orb',kind:'orb',x:t[0],y:t[1],r:1.3,n:'超越極限',show:[.6,3.4]});
+  tl.actor({id:'orb',kind:'orb',x:t[0],y:t[1],r:1.3,n:'突破極限',show:[.6,3.4]});
   tl.mv('D1',.8,2.2,t); badge(tl,'D1','LB',3.4,INF,'accent');
   const c=clump([0,.4]);
   tl.each(omit(c,'D1'),.8,2.8).mv('D1',3.6,1.6,c.D1);
   txt(tl,4,3,[0,7.5],'接下來四方都有距離衰減',1.1);
   arena(tl,12);
   return mk({id:'titan-beyond',title:'擊殺後',init:{...J.party,boss:t},bossShow:[-1,.4],tl,
-    steps:[{d:3.6,n:'撿超越極限',cap:'打倒泰坦後，近戰（D1）馬上去撿倒下位置的超越極限。',who:[['D1','到泰坦倒下的位置撿超越極限'],['*','到中央集合']]},
+    steps:[{d:3.6,n:'撿突破極限',cap:'打倒泰坦後，近戰（D1）馬上去撿倒下位置的突破極限。',who:[['D1','到泰坦倒下的位置撿突破極限'],['*','到中央集合']]},
            {d:3.4,n:'到中央',cap:'全員到中央集合，把 HP 補滿。\n（接下來會有四方的距離衰減）',who:[['*','在中央補滿 HP']]}],vary:[]});
 }
 
@@ -411,33 +411,33 @@ const ROWS=[
  {id:'titan-geocrush',t:5.2,n:'大地粉碎',sc:'titan-entry',st:0},
  {id:'titan-earthen-fury',t:10.5,n:'大地之怒',tag:'raid',sc:'titan-entry',st:1},
  {id:'titan-rock-buster',t:18.6,n:'碎岩',tag:'tank',sc:'titan-buster',st:0},
- {id:'titan-mountain-buster',t:21.7,n:'碎山',tag:'tank',sc:'titan-buster',st:1},
+ {id:'titan-mountain-buster',t:21.7,n:'山崩',tag:'tank',sc:'titan-buster',st:1},
  {id:'titan-weight-of-the-land',t:26.7,n:'大地之重（第 1 次）',sc:'titan-crush',st:0},
  {id:'titan-weight-of-the-land-2',t:29.7,n:'大地之重（第 2 次）',sc:'titan-crush',st:1},
  {id:'titan-geocrush-2',t:35,n:'大地粉碎',sc:'titan-crush',st:2},
  {id:'titan-bomb-boulder',t:40.3,n:'爆破岩石',sc:'titan-gaols',st:0},
- {id:'titan-upheaval',t:43.3,n:'大激震',sc:'titan-gaols',st:1},
+ {id:'titan-upheaval',t:43.3,n:'大怒震',sc:'titan-gaols',st:1},
  {id:'titan-rock-throw',t:45.4,n:'石牢（3 人）',sc:'titan-gaols',st:2},
- {id:'titan-landslide',t:49.9,n:'山崩',sc:'titan-gaols',st:2},
- {id:'titan-landslide-2',t:54.3,n:'山崩',sc:'titan-gaols',st:3},
- {id:'titan-tumult',t:56.4,n:'激震（8 次・0:56～1:04）',tag:'raid',sc:'titan-gaols',st:4},
+ {id:'titan-landslide',t:49.9,n:'地裂',sc:'titan-gaols',st:2},
+ {id:'titan-landslide-2',t:54.3,n:'地裂',sc:'titan-gaols',st:3},
+ {id:'titan-tumult',t:56.4,n:'怒震（8 次・0:56～1:04）',tag:'raid',sc:'titan-gaols',st:4},
  {id:'titan-weight-of-the-land-3',t:72.2,n:'大地之重（2 次・1:12／1:15）',sc:'titan-woken',st:0},
- {id:'titan-landslide-3',t:77.2,n:'山崩（2 連發・1:17／1:19）',sc:'titan-woken',st:1},
+ {id:'titan-landslide-3',t:77.2,n:'地裂（2 連發・1:17／1:19）',sc:'titan-woken',st:1},
  {id:'titan-geocrush-3',t:88.5,n:'大地粉碎',sc:'titan-jail2',st:0},
  {id:'titan-rock-throw-2',t:90.8,n:'石牢（治療 1 人）',sc:'titan-jail2',st:1},
- {id:'titan-landslide-4',t:105.1,n:'山崩（2 連發）',sc:'titan-jail2',st:2},
- {id:'titan-tumult-2',t:110.2,n:'激震（6 次・1:50～1:56）',tag:'raid',sc:'titan-jail2',st:3},
+ {id:'titan-landslide-4',t:105.1,n:'地裂（2 連發）',sc:'titan-jail2',st:2},
+ {id:'titan-tumult-2',t:110.2,n:'怒震（6 次・1:50～1:56）',tag:'raid',sc:'titan-jail2',st:3},
  {id:'titan-rock-buster-2',t:117.8,n:'碎岩',tag:'tank',sc:'titan-buster2',st:0},
- {id:'titan-mountain-buster-2',t:121.8,n:'碎山',tag:'tank',sc:'titan-buster2',st:0},
+ {id:'titan-mountain-buster-2',t:121.8,n:'山崩',tag:'tank',sc:'titan-buster2',st:0},
  {id:'titan-bomb-boulder-2',t:123.8,n:'爆破岩石',sc:'titan-buster2',st:1},
  {id:'titan-weight-of-the-land-4',t:128.8,n:'大地之重（3 次・2:09／2:12／2:15）',sc:'titan-buster2',st:2},
- {id:'titan-landslide-5',t:134.1,n:'山崩（2 連發）',sc:'titan-buster2',st:3},
+ {id:'titan-landslide-5',t:134.1,n:'地裂（2 連發）',sc:'titan-buster2',st:3},
  {id:'titan-rock-buster-3',t:142.2,n:'碎岩',tag:'tank',sc:'titan-last',st:0},
- {id:'titan-mountain-buster-3',t:146.2,n:'碎山',tag:'tank',sc:'titan-last',st:0},
+ {id:'titan-mountain-buster-3',t:146.2,n:'山崩',tag:'tank',sc:'titan-last',st:0},
  {id:'titan-weight-of-the-land-5',t:151.3,n:'大地之重（3 次）',sc:'titan-last',st:1},
- {id:'titan-tumult-3',t:159,n:'激震（8 次）',tag:'raid',sc:'titan-last',st:2},
+ {id:'titan-tumult-3',t:159,n:'怒震（8 次）',tag:'raid',sc:'titan-last',st:2},
  {id:'titan-earthen-fury-2',t:182,n:'大地之怒（狂暴）',tag:'enrage',sc:'titan-enrage',st:0,note:'時間到泰坦消失放大地之怒，還沒打倒就全滅'},
- {id:'titan-beyond-limits',t:null,after:1,n:'超越極限（D1 撿）・回中央',sc:'titan-beyond',st:0,note:'打倒後 D1 撿超越極限 → 全員到中央（接著四方距離衰減）'},
+ {id:'titan-beyond-limits',t:null,after:1,n:'突破極限（D1 撿）・回中央',sc:'titan-beyond',st:0,note:'打倒後 D1 撿突破極限 → 全員到中央（接著四方距離衰減）'},
 ];
 
 UWU.register({order:3,key:'titan',label:'P3 泰坦',build,rows:ROWS,defaultRow:'titan-geocrush'});

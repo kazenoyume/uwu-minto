@@ -37,11 +37,11 @@ function cry(tl,t,pts,o={}){const gd=o.gd||1.5;tl.add({k:'tx',t:r2(t),d:1.4,x:0,
 const donut=(tl,t)=>tl.add({k:'o',t:r2(t),d:3,x:0,y:0,r0:12,r1:25});
 
 const N={
-  tankPurge:'魔導核爆',viscous:'吸附式以太爆雷',homing:'追蹤雷射',predation:'追擊之究極幻想',annihilation:'爆擊之究極幻想',suppression:'亂擊之究極幻想',
+  tankPurge:'魔導核爆',viscous:'吸附式以太炸彈',homing:'追蹤射線',predation:'追擊之究極幻想',annihilation:'爆擊之究極幻想',suppression:'亂擊之究極幻想',
   featherRain:'飛翎雨',plume:'光輝炎柱',shriek:'寒風之嘯',song:'寒風之歌',weight:'大地之重',crush:'烈焰碎擊',eye:'颱風眼',mesohigh:'中高壓',howl:'灼熱咆哮',
-  crimson:'深紅旋風',diffractive:'擴散雷射',vulcan:'火神爆裂',ultima:'究極',boom:'以太波動',roulette:'蠻神召喚',hellfire:'地獄之火炎',wheel:'邪輪旋風',
-  aerial:'大氣爆發',fury:'大地之怒',siege:'要塞圍攻',eruption:'地火噴發',rock:'花崗岩牢獄',pillar:'光柱',whirl:'大旋風',laser:'魔科學雷射',landslide:'山崩',
-  tumult:'激震',fetters:'煉獄之鎖',boulder:'爆破岩石',aetheroplasm:'以太爆雷',ultimaplasm:'究極爆雷',vent:'青燐放射',tornado:'邪輪龍捲'};
+  crimson:'深紅旋風',diffractive:'擴散射線',vulcan:'火神爆裂',ultima:'究極',boom:'以太波動',roulette:'蠻神召喚',hellfire:'地獄之火炎',wheel:'邪輪旋風',
+  aerial:'大氣爆發',fury:'大地之怒',siege:'堡壘圍攻',eruption:'地火噴發',rock:'花崗岩牢獄',pillar:'光柱',whirl:'大龍捲風',laser:'魔科學激光',landslide:'地裂',
+  tumult:'怒震',fetters:'火獄之鎖',boulder:'爆破岩石',aetheroplasm:'以太炸彈',ultimaplasm:'以太炸彈',vent:'青磷放射',tornado:'邪氣龍捲'};
 const DN={n:'北',e:'東',s:'南',w:'西',ne:'東北',se:'東南',sw:'西南',nw:'西北'};
 
 const mk=(id,title,init,tl,steps,vary=[],extra={})=>finalize({id:PFX+id,title,init:{...init},tl,noBoss:1,bossName:'究極神兵',bossCol:'var(--ultima)',bossR:3.2,steps,vary,...extra});
@@ -65,11 +65,11 @@ function scInter(){
   a.each(shift(n,[0,2.4]),12,1.6);
   return mk('intermission','幕間（極限技）',n,a,[
     st(3.2,'誘爆','打倒泰坦後，四個方向會來距離衰減的範圍攻擊。\n全員到中央集合，血量補滿再吃。',[['*','到中央集合']]),
-    st(4.2,'魔導浮游砲','周圍出現魔導浮游砲。\nD4 在中央對自己腳下放法系 LB3，沒打死的大家補幾下。',[['D4','對自己腳下放法系 LB3'],['*','打剩下的浮游砲']]),
-    st(4.8,'瘴氣','全員 HP 剩 1，並被上死亡宣告。\nH2 用治療 LB3 把大家拉回來。',[['H2','治療 LB3'],['*','在中央等']]),
+    st(4.2,'魔導浮游炮','周圍出現魔導浮游炮。\nD4 在中央對自己腳下放法系 LB3，沒打死的大家補幾下。',[['D4','對自己腳下放法系 LB3'],['*','打剩下的浮游炮']]),
+    st(4.8,'毒霧','全員 HP 剩 1，並被上死亡宣告。\nH2 用治療 LB3 把大家拉回來。',[['H2','治療 LB3'],['*','在中央等']]),
     st(4.2,'拉哈布雷亞','中央出現拉哈布雷亞。\nD1 馬上放近戰 LB3，不夠的大家補刀。',[['D1','馬上放近戰 LB3'],['*','打拉哈布雷亞']]),
     st(4.6,N.ultima,'究極神兵讀條全體攻擊（究極）。\n極限槽一夠就馬上用坦克 LB3 吃。',[['MT','坦克 LB3'],['*','在中央吃']])],
-    ['放極限技的人＝在 P1~P3 撿到超越極限的人（依隊伍配置而定）']);
+    ['放極限技的人＝在 P1~P3 撿到突破極限的人（依隊伍配置而定）']);
 }
 
 /* ---------------- 開場 ---------------- */
@@ -85,9 +85,9 @@ function scOpening(){
   return mk('opening','開場',OPEN_INIT,a,[
     st(6,N.tankPurge,'MT 在究極神兵北側，把王拉在 A 和 2 之間。\nST 站 3 點方向，維持二仇。其他人在 1 點集合。\n全體攻擊（魔導核爆）→ 開減傷吃。',
       [['MT','在王的北側拿一仇'],['ST','站 3 點方向，維持二仇'],['*','在 1 點集合一起吃']]),
-    st(7.4,'爆雷・追蹤雷射','吸附式以太爆雷會貼到 MT 附近所有人身上 → 不要靠近 MT（10 秒後爆炸分攤）。\n二仇吃圓圈（追蹤雷射）→ ST 在 3 點方向一個人吃。',
-      [['MT','一個人接爆雷'],['ST','在 3 點方向吃追蹤雷射'],['*','留在 1 點不要動']]),
-    st(5.2,'爆雷引爆','爆雷爆炸（原本是分攤）。\n這套打法由 MT 開滿減傷一個人吃。',[['MT','開滿減傷一個人吃'],['*','不要靠近 MT']])]);
+    st(7.4,'炸彈・追蹤射線','吸附式以太炸彈會貼到 MT 附近所有人身上 → 不要靠近 MT（10 秒後爆炸分攤）。\n二仇吃圓圈（追蹤射線）→ ST 在 3 點方向一個人吃。',
+      [['MT','一個人接炸彈'],['ST','在 3 點方向吃追蹤射線'],['*','留在 1 點不要動']]),
+    st(5.2,'炸彈引爆','炸彈爆炸（原本是分攤）。\n這套打法由 MT 開滿減傷一個人吃。',[['MT','開滿減傷一個人吃'],['*','不要靠近 MT']])]);
 }
 
 /* ---------------- 追擊之究極幻想 ---------------- */
@@ -141,8 +141,8 @@ function scPredation(a={},start){
   return mk('predation',N.predation,r,e,[
     st(9,'讀條','究極神兵和 3 隻蠻神一起出場連續攻擊。\n先疊好減傷，在中央集合。\n（不閃十字：伊弗利特的十字開減傷硬吃）',[['*','開減傷，在中央集合']]),
     st(5.6,'4 隻登場','背對迦樓羅，看向反方向。\n往沒有泰坦的那個正方位場邊跑。\n經過內圈的場地標點，直線往外。',[['*',`跑到${A}邊場邊（圖中例子）`]]),
-    st(3.1,'第 1 波','迦樓羅的圓圈、伊弗利特的衝鋒、\n泰坦的山崩（3 條）。\n山崩往好閃的那邊，貼著預兆邊緣閃。',[['*','貼著預兆邊緣閃山崩']]),
-    st(2.9,'第 2 波（不閃十字）','月環、看不見的山崩、\n究極神兵周圍的圓圈（青燐放射）。\n究極神兵太近就往反方向挪一點。\n十字貼著場邊開減傷吃。',[['*','在場邊吃十字（開減傷）']]),
+    st(3.1,'第 1 波','迦樓羅的圓圈、伊弗利特的衝鋒、\n泰坦的地裂（3 條）。\n地裂往好閃的那邊，貼著預兆邊緣閃。',[['*','貼著預兆邊緣閃地裂']]),
+    st(2.9,'第 2 波（不閃十字）','月環、看不見的地裂、\n究極神兵周圍的圓圈（青磷放射）。\n究極神兵太近就往反方向挪一點。\n十字貼著場邊開減傷吃。',[['*','在場邊吃十字（開減傷）']]),
     st(6.3,N.featherRain,'最後來飛翎雨。\n聽到鳴叫再移動。',[['*','聽到鳴叫再移動']])],
     ['迦樓羅 4 種 × 究極神兵與伊弗利特 12 種 × 泰坦 8 種（圖為其中一例）','不管哪種組合，都是「背對迦樓羅，跑到沒有泰坦的正方位」'],
     {opts:[
@@ -188,7 +188,7 @@ function scAfter(a={},start){
   for(const g of S) slide(ft,g,24.7,2.2); for(const g of p) slide(Zt,g,25.3,2.2); for(const g of A) slide(ft,g,27.3,1.6);
   tx(e,27.3,1.8,[-13,-6],'看不見',1.05);
   const i=pack(oa,Q); e.each({...i,MT:Kt},29.5,2.4); e.mv('ultimaA',29.6,2.4,ot).turn(29.6,da(ot,Kt),.5,'ultimaA');
-  e.add({k:'rw',t:31.9,d:6.9}); tx(e,31.9,6.9,[0,9.5],'激震（全體攻擊 7 次）');
+  e.add({k:'rw',t:31.9,d:6.9}); tx(e,31.9,6.9,[0,9.5],'怒震（全體攻擊 7 次）');
   e.add({k:'mk',icon:'target',t:34,d:.9,on:'MT'}); e.add({k:'badge',on:'MT',t:34.9,d:11.1,s:'爆',col:'safe'});
   tx(e,36,2.6,[-9,-14],'ST 挑釁（換坦）',1.1); e.turn(36.2,la,.5,'ultimaA');
   for(const [g,k] of [['sisA',-8.5],['sisB',8.5]]){e.actor({id:g,kind:'sister',x:k,y:12,show:[36.9,50.4]});e.add({k:'c',t:36.9,d:3,x:k,y:12,r:8.36})}
@@ -200,16 +200,16 @@ function scAfter(a={},start){
   return mk('after','追擊之後',d,e,[
     st(9.4,'集合','MT 把究極神兵往東北拉一步。\nD3、D4 到南邊場邊，其他人在中央稍北。\n北邊出現伊弗利特。',
       [['MT','把王往東北拉一步'],['D3,D4','到南邊場邊'],['*','中央稍北']]),
-    st(9.2,'地火噴發 4 連','離伊弗利特最遠的 2 人腳下連續出 4 次圓圈。\n→ D3、D4 沿場邊從東側往北繞著放。\n煉獄之鎖（ST 和一名 DPS）→ 全員集合。',
+    st(9.2,'地火噴發 4 連','離伊弗利特最遠的 2 人腳下連續出 4 次圓圈。\n→ D3、D4 沿場邊從東側往北繞著放。\n火獄之鎖（ST 和一名 DPS）→ 全員集合。',
       [['D3,D4','沿東側場邊往北，放 4 次圓圈'],['*','鎖鏈出現後大家靠在一起']]),
     st(5,'光輝炎柱・爆破岩石','場邊一圈圓圈（光輝炎柱）。\n盡量擠進北和東北兩根炎柱之間，\n躲開落在中央附近的岩石圓圈。',[['*','擠進北和東北炎柱之間']]),
-    st(5.8,'雙重山崩','究極神兵和泰坦的山崩。\n炎柱爆完先往北（讓究極神兵面向正北），\n再直角轉往西。',[['*','先往北 → 直角轉西']]),
-    st(11,'爆雷・激震','MT 站 3 點那側，其他人在 2 點。\n激震（全體攻擊 7 次）→ 治療持續補。\nMT 一個人接吸附式以太爆雷 → 換坦。',
-      [['MT','在 3 點那側接爆雷'],['ST','挑釁換坦'],['*','在 2 點集合']]),
-    st(10,'飛翎雨 2 次','全體攻擊（寒風之嘯）。\n飛翎雨在 2 點放一次，再到王的側面放一次。\nMT 開無敵一起吃爆雷和追蹤雷射。',
+    st(5.8,'雙重地裂','究極神兵和泰坦的地裂。\n炎柱爆完先往北（讓究極神兵面向正北），\n再直角轉往西。',[['*','先往北 → 直角轉西']]),
+    st(11,'炸彈・怒震','MT 站 3 點那側，其他人在 2 點。\n怒震（全體攻擊 7 次）→ 治療持續補。\nMT 一個人接吸附式以太炸彈 → 換坦。',
+      [['MT','在 3 點那側接炸彈'],['ST','挑釁換坦'],['*','在 2 點集合']]),
+    st(10,'飛翎雨 2 次','全體攻擊（寒風之嘯）。\n飛翎雨在 2 點放一次，再到王的側面放一次。\nMT 開無敵一起吃炸彈和追蹤射線。',
       [['MT','開無敵一起吃'],['*','2 點放 → 側面放']])],
-    [`煉獄之鎖的 DPS（目前：${fet}）和岩石落下的順序每次都不同`,'有些岩石順序不擠也不會被打到，但不要賭'],
-    {opts:[{id:'fet',label:'煉獄之鎖 DPS',val:fet,options:['D1','D2','D3','D4'].map(x=>[x,x])},
+    [`火獄之鎖的 DPS（目前：${fet}）和岩石落下的順序每次都不同`,'有些岩石順序不擠也不會被打到，但不要賭'],
+    {opts:[{id:'fet',label:'火獄之鎖 DPS',val:fet,options:['D1','D2','D3','D4'].map(x=>[x,x])},
            {id:'rk',label:'落石順序',val:String(o),options:ROCK_IDS.map(x=>[x,`模式 ${+x+1}`])}]});
 }
 
@@ -278,14 +278,14 @@ function scAnni(a={},start){
       [['MT','到 A 點左側和大家會合'],['D3','站在大家稍南的位置'],['*','到 A 點左側集合']]),
     st(6.1,'大地之重・分攤','腳下連續 3 次圓圈（大地之重）。\n全員一起往右 → 往左（回原位）→ 散開閃。\n烈焰碎擊（分攤）落在原位，外圈月環在內側閃。',
       [['D3','維持稍南，跟著一起閃'],['*','全員一起往右 → 往左（回原位）']]),
-    st(4.2,'散開・綠球 1','究極神兵東南方出現綠球（以太爆雷），碰到會爆炸 → 只讓指定的人去吃。\nMT・ST・D1 往東，3 人一起吃第 1 顆。\nD3 在南邊接中高壓，其他人在西邊集合。',
+    st(4.2,'散開・綠球 1','究極神兵東南方出現綠球（以太炸彈），碰到會爆炸 → 只讓指定的人去吃。\nMT・ST・D1 往東，3 人一起吃第 1 顆。\nD3 在南邊接中高壓，其他人在西邊集合。',
       [['MT,ST,D1','往東 → 3 人吃第 1 顆'],['D3','在南邊接中高壓的線'],['H1,H2','在西邊補全團 → 看誰中灼熱'],['*','在西邊集合']]),
     st(4.1,'飛翎雨・綠球 2','聽到鳴叫（飛翎雨）就往 2 點走。\nMT 回到第 1 顆的位置，一個人吃第 2 顆。\n中灼熱的治療到南邊場邊，D3 從東側大繞一圈會合。',
       [['MT','鳴叫時回第 1 顆的位置吃第 2 顆'],[c,'中灼熱後到南邊場邊'],['D3','從東側大繞到 2 點'],['*','鳴叫時到 2 點']]),
-    st(6.1,'衝鋒・十字・山崩','南邊有伊弗利特和泰坦（左右每次不同）。\n看到衝鋒就往西（十字要在究極神兵判定圈外）。\n看不見的山崩也要閃大一點，灼熱治療往伊弗利特那側。',
-      [['MT','衝鋒時往東（離王遠一點）'],[c,'沿著山崩往伊弗利特那側'],['*','衝鋒時往西（判定圈外）']]),
+    st(6.1,'衝鋒・十字・地裂','南邊有伊弗利特和泰坦（左右每次不同）。\n看到衝鋒就往西（十字要在究極神兵判定圈外）。\n看不見的地裂也要閃大一點，灼熱治療往伊弗利特那側。',
+      [['MT','衝鋒時往東（離王遠一點）'],[c,'沿著地裂往伊弗利特那側'],['*','衝鋒時往西（判定圈外）']]),
     st(3.9,'綠球 3・颱風眼','外圈月環（颱風眼）。\n站在究極神兵判定圈和月環內緣交會的地方。\n第 3 顆會朝某人飄過去 → MT 趕快去吃。灼熱治療偏南接中高壓。',
-      [['MT','看不見的山崩後去吃第 3 顆'],[c,'偏南接中高壓的線'],['*','到判定圈和月環內緣交會處']]),
+      [['MT','看不見的地裂後去吃第 3 顆'],[c,'偏南接中高壓的線'],['*','到判定圈和月環內緣交會處']]),
     st(7.6,'綠球 4・魔導核爆','MT 吃完第 4 顆馬上往北。\n灼熱治療到場邊吃中高壓。\n全體攻擊（魔導核爆）同時來飛翎雨，讀條一結束馬上移動。',
       [['MT','吃完第 4 顆馬上往北'],[c,'場邊吃中高壓 → 閃飛翎雨'],['*','讀條結束馬上移動閃開']])],
     [`伊弗利特和泰坦的左右每次不同（目前：泰坦在${sideName}），灼熱治療一律往伊弗利特那側`,`第 3 顆綠球會飄向 6 人、MT 或灼熱治療其中之一（目前：${orbName}）`,`中灼熱的治療（目前：${c}），不管哪種情況 MT 和其他人的動作都一樣`],
@@ -318,9 +318,9 @@ function scAnniAfter(a={},start){
   vulcan(r,b+23.4); r.cast(r2(b+23.5),3,N.eye,'迦樓羅'); donut(r,b+23.5);
   return mk('anni-after','爆擊之後',c,r,[
     st(b+4.2,'灼熱・颱風眼','灼熱再爆一次（南邊）→ 其他人靠北。\n究極神兵回到中央（MT 拉回仇恨）。\n外圈月環 → 進內側。',[[d,'待在南邊放灼熱'],['MT','拉回仇恨'],['*','進內側，靠北']]),
-    st(8,N.homing,'二仇吃圓圈（追蹤雷射）。\nST 開無敵一個人吃（2 分鐘減傷留著）。\n→ 之後血量低於 50% 就會進入亂擊。',[['ST','開無敵一個人吃'],['*','離 ST 遠一點']]),
-    st(6.8,N.plume,'月環 → 進內側閃。\n靠中央出現圓圈（光輝炎柱）→ 往場邊。\nMT 去正北，其他人去西邊（擴散雷射範圍外）。',[['MT','到正北場邊'],['*','到西邊場邊（不要太偏北）']]),
-    st(3.5,N.diffractive,'MT 正面扇形（擴散雷射，無讀條）。\n範圍很寬，MT 待在正北不要往西偏。',[['MT','在正北吃'],['*','待在扇形外']]),
+    st(8,N.homing,'二仇吃圓圈（追蹤射線）。\nST 開無敵一個人吃（2 分鐘減傷留著）。\n→ 之後血量低於 50% 就會進入亂擊。',[['ST','開無敵一個人吃'],['*','離 ST 遠一點']]),
+    st(6.8,N.plume,'月環 → 進內側閃。\n靠中央出現圓圈（光輝炎柱）→ 往場邊。\nMT 去正北，其他人去西邊（擴散射線範圍外）。',[['MT','到正北場邊'],['*','到西邊場邊（不要太偏北）']]),
+    st(3.5,N.diffractive,'MT 正面扇形（擴散射線，無讀條）。\n範圍很寬，MT 待在正北不要往西偏。',[['MT','在正北吃'],['*','待在扇形外']]),
     st(5,N.vulcan,'究極神兵擊退（火神爆裂）\n→ 全員開防擊退（也上盾）。\n緊接著月環 → 進內側。',[['*','開防擊退']])],
     [`中灼熱的治療＝爆擊時被上灼熱的人（目前：${d}）`],
     {opts:[{id:'heal',label:'灼熱治療',val:d,options:[['H1','H1'],['H2','H2']]}]});
@@ -405,17 +405,17 @@ function scSuppression(a={}){
       [[o,'被關進石牢（第 2 次 LB 罩不到你）'],['MT','預兆出現放坦克 LB3，剩 2 秒再放'],['H1,H2','開沉穩詠唱持續補'],['*','在中央全部吃下（開減傷）']]),
     st(8.5,'A → D 點','聽到飛翎雨的鳴叫就往 A 走，\n接著逆時針繞到 D。\n有 1 人被關石牢 → ST 打破（大家一起打）。龍捲和光柱可以直接吃。',
       [[o,'石牢破了就往 D 走'],['MT','一邊打石牢一邊往 D'],['ST','打破石牢後到 D 點稍北'],['*','鳴叫時 A → D（順便打石牢）']]),
-    st(6.4,'雷射・山崩','第 2 次雷射在 LB 結束後 → 要閃。\n在 D 點引導山崩，往西閃（第 3 次雷射同時來，靠中央那側危險）。\n接著沒有預兆的第 2 波 → 馬上回 D。',
+    st(6.4,'激光・地裂','第 2 次激光在 LB 結束後 → 要閃。\n在 D 點引導地裂，往西閃（第 3 次激光同時來，靠中央那側危險）。\n接著沒有預兆的第 2 波 → 馬上回 D。',
       [['ST','接西北的線（中高壓），馬上回來'],['*','在 D 引導 → 往西閃 → 馬上回來']]),
     st(7.4,'中高壓・烈焰碎擊','ST 在稍北的位置吃西北來的線（中高壓）。\n烈焰碎擊（分攤）由 ST 以外的 7 人吃。\n聽到鳴叫（飛翎雨）再移動，魔導核爆（全體攻擊）→ 馬上補血。',
       [['ST','在稍北吃中高壓'],['*',`分攤（${j+1} 人）→ 鳴叫時往西南`]])],
-    [`魔科學雷射的方向（西・中央・南）3 次都是隨機（目前：${m.map(x=>LASER_NAME[x]).join('・')}）`,
+    [`魔科學激光的方向（西・中央・南）3 次都是隨機（目前：${m.map(x=>LASER_NAME[x]).join('・')}）`,
      `地火噴發 3 人・寒風之歌 2 人・光柱 1 人的分配（目前：噴發 ${e.erupt.join('・')}、石牢 ${o}、寒風之歌 ${e.song.join('・')}、光柱 ${r}）`,
      `烈焰碎擊的對象（目前：${d}）`],
     {opts:[
-      {id:'l1',label:'雷射 1',val:m[0],options:['s','c','w'].map(x=>[x,LASER_NAME[x]])},
-      {id:'l2',label:'雷射 2',val:m[1],options:['c','s','w'].map(x=>[x,LASER_NAME[x]])},
-      {id:'l3',label:'雷射 3',val:m[2],options:['c','w','s'].map(x=>[x,LASER_NAME[x]])},
+      {id:'l1',label:'激光 1',val:m[0],options:['s','c','w'].map(x=>[x,LASER_NAME[x]])},
+      {id:'l2',label:'激光 2',val:m[1],options:['c','s','w'].map(x=>[x,LASER_NAME[x]])},
+      {id:'l3',label:'激光 3',val:m[2],options:['c','w','s'].map(x=>[x,LASER_NAME[x]])},
       {id:'deal',label:'點名分配',val:String(((Number(a.deal)||0)%6+6)%6),options:['0','1','2','3','4','5'].map(x=>{const z=deal(x);return [x,`噴發 ${z.erupt.join('・')}／光柱 ${z.pillar}`]})},
       {id:'crush',label:'烈焰碎擊',val:d,options:CRUSH.map(x=>[x,x])}]});
 }
@@ -462,12 +462,12 @@ function primalStep(a,n,before,next){
   const name=`第 ${n+1} 隻：${PNAME[a]}`;
   if(a==='ifrit'){
     const m=next==='garuda'?'地獄之火炎 → 先回 2，再到 A 北側':next==='titan'?'地獄之火炎 → 留在 3 接大地之重':'地獄之火炎（全體攻擊）';
-    return {n:name,cap:`伊弗利特：在 2 點引導地火噴發。\n十字衝鋒（很寬）→ 衝刺跑到 3。\n在 3 點吃吸附式爆雷的分攤。\n${m}`,
+    return {n:name,cap:`伊弗利特：在 2 點引導地火噴發。\n十字衝鋒（很寬）→ 衝刺跑到 3。\n在 3 點吃吸附式炸彈的分攤。\n${m}`,
       who:[['*',next==='garuda'?'2 → 3（衝刺）→ 2':'2 → 3（衝刺）']]};
   }
-  if(a==='garuda') return {n:name,cap:'迦樓羅：在 A 北側閃邪輪旋風（圓圈）。\n圓圈結束後進 A（在月環內側吃爆雷分攤）。\n大氣爆發（全體攻擊）。\n聽到鳴叫（飛翎雨）再去 2。',who:[['*','A 北側 → A → 鳴叫後到 2']]};
+  if(a==='garuda') return {n:name,cap:'迦樓羅：在 A 北側閃邪輪旋風（圓圈）。\n圓圈結束後進 A（在月環內側吃炸彈分攤）。\n大氣爆發（全體攻擊）。\n聽到鳴叫（飛翎雨）再去 2。',who:[['*','A 北側 → A → 鳴叫後到 2']]};
   const d=before===vt;
-  return {n:name,cap:`泰坦：大地之重 3 次 → 大地之怒。\n${d?'重壓依序放在 3 → 2 和 3 之間 → 3':'重壓依序放在 2 → 2 和 3 之間 → 2'}。\n第 3 次放完吃爆雷分攤 → 走到 2 和 3 之間。\n${next?'全體攻擊後一定要回 2':'大地之怒（全體攻擊）→ 迅速魔補血'}`,
+  return {n:name,cap:`泰坦：大地之重 3 次 → 大地之怒。\n${d?'重壓依序放在 3 → 2 和 3 之間 → 3':'重壓依序放在 2 → 2 和 3 之間 → 2'}。\n第 3 次放完吃炸彈分攤 → 走到 2 和 3 之間。\n${next?'全體攻擊後一定要回 2':'大地之怒（全體攻擊）→ 迅速魔補血'}`,
     who:[['*',d?'3 → 中間 → 3 → 中間':'2 → 中間 → 2 → 中間']]};
 }
 function scRoulette(start,a={}){
@@ -512,12 +512,12 @@ function scRoulette(start,a={}){
   });
   const ORD_LABEL=k=>ORDERS[k].map(x=>PNAME[x]).join(' → ');
   return mk('roulette',N.roulette,start,e,[
-    st(7.6,'吸附式爆雷','3 人身上有吸附式爆雷（不管誰中，動作都一樣）。\n蠻神一次出 1 隻，共 3 次（順序有 3 種）。\n只用到 A・2・3 三個標點，全員先到 2 點集合。',
+    st(7.6,'吸附式炸彈','3 人身上有吸附式炸彈（不管誰中，動作都一樣）。\n蠻神一次出 1 隻，共 3 次（順序有 3 種）。\n只用到 A・2・3 三個標點，全員先到 2 點集合。',
       [['MT','把究極神兵拉到 A 和 2 之間，再到 2'],['*','到 2 點集合']]),
     {d:20.1,...primalStep(o[0],0,S[0],o[1])},{d:20.1,...primalStep(o[1],1,S[1],o[2])},{d:24.8,...primalStep(o[2],2,S[2],null)}],
-    [`蠻神出現的順序（3 種，目前：${ORD_LABEL(ordKey)}）`,`中吸附式爆雷的 3 人（目前依引爆順序：${r.join('・')}），不管順序如何，引爆時間都一樣`,'究極神兵的位置（A 和 2 之間，之後跟著 MT 移動）和伊弗利特分身的位置（南、東）是示意'],
+    [`蠻神出現的順序（3 種，目前：${ORD_LABEL(ordKey)}）`,`中吸附式炸彈的 3 人（目前依引爆順序：${r.join('・')}），不管順序如何，引爆時間都一樣`,'究極神兵的位置（A 和 2 之間，之後跟著 MT 移動）和伊弗利特分身的位置（南、東）是示意'],
     {opts:[{id:'order',label:'蠻神順序',val:ordKey,options:Object.keys(ORDERS).map(k=>[k,ORD_LABEL(k)])},
-           {id:'vis',label:'爆雷對象',val:visKey,options:Object.keys(VIS).map(k=>[k,VIS[k].join('→')])}]});
+           {id:'vis',label:'炸彈對象',val:visKey,options:Object.keys(VIS).map(k=>[k,VIS[k].join('→')])}]});
 }
 
 /* ---------------- 狂暴 ---------------- */
@@ -530,7 +530,7 @@ function scEnrage(start,o){
   tx(e,9.6,1.4,[0,-9.5],'全滅',1.6);
   return mk('enrage','狂暴',start,e,[
     st(7,'時間到','究極以太累積到 100 就是時間到。\nDPS 在這之前把極限技放掉。\n（到這裡還沒打倒就全滅）',[['D1,D2,D3,D4','放極限技'],['*','（有打倒的話不會走到這裡）']]),
-    st(4,'全滅','要塞圍攻 → 究極・薩比克（全滅）',[])]);
+    st(4,'全滅','堡壘圍攻 → 黑蛇究極（全滅）',[])]);
 }
 
 /* ---------------- build ---------------- */
@@ -565,38 +565,38 @@ const RAW=[
  ['tank-purge',4,N.tankPurge,'opening',0,{tag:'raid'}],
  ['viscous-aetheroplasm',6.3,N.viscous,'opening',1,{tag:'tank'}],
  ['homing-lasers',12.4,N.homing,'opening',1,{tag:'tank'}],
- ['viscous-aetheroplasm-2',17.4,'吸附式爆雷引爆','opening',2],
+ ['viscous-aetheroplasm-2',17.4,'吸附式炸彈引爆','opening',2],
  ['ultimate-predation',23.5,N.predation,'predation',0],
- ['wicked-wheel',38.2,'邪輪旋風・深紅旋風・山崩','predation',2],
- ['wicked-tornado',40.2,'邪輪龍捲・十字・山崩・青燐放射','predation',3],
+ ['wicked-wheel',38.2,'邪輪旋風・深紅旋風・地裂','predation',2],
+ ['wicked-tornado',40.2,'邪氣龍捲・十字・地裂・青磷放射','predation',3],
  ['feather-rain',45.4,N.featherRain,'predation',4],
  ['eruption',59.8,'地火噴發（4 連・1:00〜1:06）','after',1],
  ['infernal-fetters',64.8,N.fetters,'after',1],
  ['radiant-plume',69.9,N.plume,'after',2],
  ['bomb-boulder',70.9,'爆破岩石（6 個）','after',2],
- ['landslide',74.9,'山崩（究極神兵和泰坦）','after',3],
- ['tumult',79.3,'激震（7 次）','after',4,{tag:'raid'}],
+ ['landslide',74.9,'地裂（究極神兵和泰坦）','after',3],
+ ['tumult',79.3,'怒震（7 次）','after',4,{tag:'raid'}],
  ['viscous-aetheroplasm-3',82.3,N.viscous,'after',4,{tag:'tank'}],
  ['wicked-wheel-2',87.3,'邪輪旋風（分身）','after',4],
  ['mistral-shriek',89.3,N.shriek,'after',5,{tag:'raid'}],
  ['feather-rain-2',92.6,N.featherRain,'after',5],
- ['viscous-aetheroplasm-4',93.4,'吸附式爆雷引爆','after',5],
+ ['viscous-aetheroplasm-4',93.4,'吸附式炸彈引爆','after',5],
  ['homing-lasers-2',94.5,N.homing,'after',5,{tag:'tank'}],
  ['feather-rain-3',96.2,N.featherRain,'after',5],
  ['ultimate-annihilation',101.8,N.annihilation,'annihilation',0],
  ['weight-of-the-land',113.4,'大地之重（3 次・1:53／1:56／2:00）','annihilation',1],
  ['flaming-crush',115.4,N.crush,'annihilation',1,{tag:'stack'}],
  ['eye-of-the-storm',116.5,N.eye,'annihilation',1],
- ['aetheroplasm',118.2,'以太爆雷（綠球・第 1 顆）','annihilation',2],
+ ['aetheroplasm',118.2,'以太炸彈（綠球・第 1 顆）','annihilation',2],
  ['mesohigh',118.6,N.mesohigh,'annihilation',2],
  ['inferno-howl',119.5,N.howl,'annihilation',2],
  ['feather-rain-4',123.2,N.featherRain,'annihilation',3],
- ['aetheroplasm-2',123.6,'以太爆雷（第 2 顆）','annihilation',3],
+ ['aetheroplasm-2',123.6,'以太炸彈（第 2 顆）','annihilation',3],
  ['crimson-cyclone',127.7,N.crimson,'annihilation',4],
- ['landslide-2',128.6,'山崩（2 連發）','annihilation',4],
- ['aetheroplasm-3',132.6,'以太爆雷（第 3 顆）','annihilation',5],
+ ['landslide-2',128.6,'地裂（2 連發）','annihilation',4],
+ ['aetheroplasm-3',132.6,'以太炸彈（第 3 顆）','annihilation',5],
  ['eye-of-the-storm-2',133.7,N.eye,'annihilation',5],
- ['aetheroplasm-4',135.9,'以太爆雷（第 4 顆）・中高壓','annihilation',6],
+ ['aetheroplasm-4',135.9,'以太炸彈（第 4 顆）・中高壓','annihilation',6],
  ['tank-purge-2',138.8,N.tankPurge,'annihilation',6,{tag:'raid'}],
  ['feather-rain-5',140.7,N.featherRain,'annihilation',6],
  ['eye-of-the-storm-3',150.5,N.eye,'anniAfter',0],
@@ -615,19 +615,19 @@ const RAW=[
  ['mistral-song-2',P2+20,'寒風之歌（迦樓羅）','suppression',2],
  ['light-pillar',P2+20,'光柱（6 次）','suppression',2],
  ['feather-rain-6',P2+22.4,N.featherRain,'suppression',2],
- ['feather-rain-7',P2+24,'飛翎雨・大旋風','suppression',2],
- ['aetherochemical-laser',P2+24.8,'魔科學雷射（第 1 次）','suppression',2],
- ['aetherochemical-laser-2',P2+29,'魔科學雷射（第 2 次）','suppression',3],
- ['landslide-3',P2+32.3,'山崩（2 連發）','suppression',3],
- ['aetherochemical-laser-3',P2+33.1,'魔科學雷射（第 3 次）','suppression',3],
+ ['feather-rain-7',P2+24,'飛翎雨・大龍捲風','suppression',2],
+ ['aetherochemical-laser',P2+24.8,'魔科學激光（第 1 次）','suppression',2],
+ ['aetherochemical-laser-2',P2+29,'魔科學激光（第 2 次）','suppression',3],
+ ['landslide-3',P2+32.3,'地裂（2 連發）','suppression',3],
+ ['aetherochemical-laser-3',P2+33.1,'魔科學激光（第 3 次）','suppression',3],
  ['mesohigh-2',P2+35.1,N.mesohigh,'suppression',4],
  ['flaming-crush-2',P2+36,N.crush,'suppression',4,{tag:'stack'}],
  ['feather-rain-8',P2+40.8,N.featherRain,'suppression',4],
  ['tank-purge-3',P2+41.2,N.tankPurge,'suppression',4,{tag:'raid'}],
  ['ultima',P2+52.5,N.ultima,'ultima',0,{tag:'raid'}],
  ['aetheric-boom',P2+62.7,N.boom,'ultima',1],
- ['ultimaplasm',P2+66.5,'究極爆雷（紫球・4 組）','ultima',2,{tag:'stack'}],
- ['viscous-aetheroplasm-5',P2+83.9,'吸附式爆雷（3 人）','roulette',0],
+ ['ultimaplasm',P2+66.5,'以太炸彈（紫球・4 組）','ultima',2,{tag:'stack'}],
+ ['viscous-aetheroplasm-5',P2+83.9,'吸附式炸彈（3 人）','roulette',0],
  ['primal-roulette',P2+87.9,'蠻神召喚（第 1 隻）','roulette',1],
  ['primals-ultimate',P2+103.1,'蠻神大招（第 1 次）','roulette',1,{tag:'raid'}],
  ['primal-roulette-2',P2+108,'蠻神召喚（第 2 隻）','roulette',2],
