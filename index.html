@@ -164,7 +164,7 @@ footer a{color:var(--accent)}
 
   <footer>
     打法依日服「新ミントット」（Shin-Mintotto）。站位與時間點參考 <a href="https://eorzea-weather.com/zh/raid/uwu-ultima" target="_blank" rel="noopener">艾歐澤亞天氣預報的 UWU 圖解</a>，說明文字與動畫為重新撰寫。
-    技能名稱參照中文維基譯名（轉為繁體），可能與台服官方譯名略有不同。座標單位約為 1 米，場地半徑 20 米、北方朝上。
+    技能名稱參照 ACT cactbot 的台服譯名；cactbot 沒收錄的少數名稱（如柔羽、突破極限）為暫譯。座標單位約為 1 米，場地半徑 20 米、北方朝上。
   </footer>
 </div>
 
@@ -176,7 +176,7 @@ footer a{color:var(--accent)}
 <script>
 (()=>{
 const U=window.UWU,{R,ROLE_CLS}=U;
-const PHASE_SLOTS=[['garuda','P1 迦樓羅'],['ifrit','P2 伊弗利特'],['titan','P3 泰坦'],['ultima','P4 究極神兵']];
+const PHASE_SLOTS=[['garuda','P1 迦樓羅'],['ifrit','P2 伊弗利特'],['titan','P3 泰坦'],['ultima','P4 究極武器']];
 const WMK=[{k:'1',x:0,y:0,c:'#e04848',sq:1},{k:'A',x:0,y:-7,c:'#e04848'},{k:'B',x:7,y:0,c:'#e0b000'},{k:'C',x:0,y:7,c:'#3a8ee0'},{k:'D',x:-7,y:0,c:'#a05ce0'},{k:'2',x:0,y:-18.6,c:'#e0b000',sq:1},{k:'3',x:13.2,y:-13.2,c:'#3a8ee0',sq:1}];
 const TAGS={tank:'坦克',raid:'全體',stack:'分攤',enrage:'狂暴'};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
